@@ -26,8 +26,15 @@ const SearchTabContext = createContext<SearchTabValue>({
   setTab: () => {},
 });
 
-export function SearchTabProvider({ children }: { children: ReactNode }) {
-  const [tab, setTab] = useState<SearchTab>("packages");
+export function SearchTabProvider({
+  children,
+  initialTab = "packages",
+}: {
+  children: ReactNode;
+  /** The panel can hide tabs, so the first one is not always "packages". */
+  initialTab?: SearchTab;
+}) {
+  const [tab, setTab] = useState<SearchTab>(initialTab);
   const value = useMemo(() => ({ tab, setTab }), [tab]);
 
   return <SearchTabContext.Provider value={value}>{children}</SearchTabContext.Provider>;
