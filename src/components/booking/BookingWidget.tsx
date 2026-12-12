@@ -28,7 +28,7 @@ import { isBeforeIso, todayIso } from "@/lib/utils/dates";
 import { budgetBandFor } from "@/features/package-discovery";
 import type { Airport } from "@/types/airport";
 import type { CruisePort } from "@/types/cruise";
-import type { SearchTab } from "@/types/search";
+import type { SearchTab, SearchTabVisibility } from "@/types/search";
 
 export interface BookingOption {
   value: string;
@@ -49,6 +49,9 @@ interface BookingWidgetProps {
   /** Where most travellers here depart from, resolved from the catalogue so
    *  the field starts on a real airport rather than a bare city name. */
   defaultOrigin: string;
+  /** Which tabs show on mobile and on desktop, as set in the panel, in the
+   *  order they appear. Left out, every tab shows everywhere. */
+  tabs?: SearchTabVisibility[];
   /** Controlled by the homepage, which shows results for the open tab. Left
    *  out, the widget keeps its own tab — the visa and package pages use it
    *  that way. */
@@ -78,13 +81,32 @@ interface BookingWidgetProps {
   stuck?: boolean;
 }
 
-const TABS: { id: SearchTab; Icon: typeof PlaneIcon }[] = [
-  { id: "packages", Icon: GlobeIcon },
-  { id: "visas", Icon: PassportIcon },
-  { id: "cruises", Icon: ShipIcon },
-  { id: "hotels", Icon: BedIcon },
-  { id: "flights", Icon: PlaneIcon },
-];
+const TAB_ICONS: Record<SearchTab, typeof PlaneIcon> = {
+  packages: GlobeIcon,
+  visas: PassportIcon,
+  cruises: ShipIcon,
+  hotels: BedIcon,
+  flights: PlaneIcon,
+};
+
+/** Every tab, shown everywhere, in the order the search always had. */
+const ALL_TABS: SearchTabVisibility[] = (
+  ["packages", "visas", "cruises", "hotels", "flights"] as const
+).map((id) => ({ id, mobile: true, desktop: true }));
+
+/** The phone tab row is a grid of equal cells, one per tab it shows. Written
+ *  out in full because Tailwind only generates class names it can read here. */
+const MOBILE_COLUMNS: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-2",
+  3: "grid-cols-3",
+  4: "grid-cols-4",
+  5: "grid-cols-5",
+};
+
+/** Where the search switches to its desktop layout: Tailwind's lg, the same
+ *  line PIN_QUERY in HomeSearch draws from the other side. */
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const iconClass = "h-5 w-5";
 
@@ -113,6 +135,7 @@ export function BookingWidget({
   popularAirports,
   cruisePorts,
   defaultOrigin,
+  tabs = ALL_TABS,
   tab: controlledTab,
   onTabChange,
   onVisaFilterChange,
@@ -134,6 +157,35 @@ export function BookingWidget({
     setOwnTab(next);
     onTabChange?.(next);
   };
+
+  // A tab switched off on both devices is left out of the markup entirely;
+  // one switched off on a single device is hidden there by CSS, below.
+  const shownTabs = tabs.filter((option) => option.mobile || option.desktop);
+  const mobileTabCount = shownTabs.filter((option) => option.mobile).length;
+
+  /*
+   * The open tab has to be one this screen shows. The page is rendered before
+   * the screen size is known (see initialSearchTab), and a tablet turned
+   * sideways can cross the breakpoint, so this checks once mounted and again
+   * on every crossing, and moves to the first tab the screen does show.
+   */
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_QUERY);
+    const check = () => {
+      const onScreen = tabs.filter((option) => (media.matches ? option.desktop : option.mobile));
+      const first = onScreen[0];
+      if (first && !onScreen.some((option) => option.id === tab)) {
+        setOwnTab(first.id);
+        onTabChange?.(first.id);
+      }
+    };
+    check();
+    media.addEventListener("change", check);
+    return () => {
+      media.removeEventListener("change", check);
+    };
+  }, [tab, tabs, onTabChange]);
+
   const [roundTrip, setRoundTrip] = useState(true);
 
   // Held here rather than inside the form, which is remounted on every tab
@@ -350,19 +402,25 @@ export function BookingWidget({
 
   return (
     <div className="w-full">
-      {/* All five services visible at once. They used to scroll sideways, which
+      {/* Every service the panel shows on this screen is visible at once —
+          which ones show on a phone and which on a desktop is set per tab in
+          the panel (Search tabs). They used to scroll sideways, which
           hid "cruises" off the edge of a phone — the one tab a reader would
           never think to look for, because nothing said it was there. On a
-          phone they are one row of five, icon over label, like an app's tab
+          phone they are one row, icon over label, like an app's tab
           bar: wrapping took two rows, and this strip now stays pinned under
           the header on the homepage, where every pixel of height is paid for
           on every screen of the scroll. */}
       <div
         role="tablist"
         aria-label={t("tabsLabel")}
-        className="mb-2 grid grid-cols-5 gap-1 rounded-2xl bg-white/10 p-1 ring-1 ring-white/10 lg:mb-0 lg:flex lg:flex-wrap lg:gap-2 lg:rounded-none lg:bg-transparent lg:p-0 lg:pb-2.5 lg:ring-0"
+        className={cn(
+          "mb-2 grid gap-1 rounded-2xl bg-white/10 p-1 ring-1 ring-white/10 lg:mb-0 lg:flex lg:flex-wrap lg:gap-2 lg:rounded-none lg:bg-transparent lg:p-0 lg:pb-2.5 lg:ring-0",
+          MOBILE_COLUMNS[mobileTabCount] ?? "grid-cols-5",
+        )}
       >
-        {TABS.map(({ id, Icon }) => {
+        {shownTabs.map(({ id, mobile, desktop }) => {
+          const Icon = TAB_ICONS[id];
           const active = tab === id;
           return (
             <button
@@ -376,6 +434,8 @@ export function BookingWidget({
               className={cn(
                 "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[11px] leading-tight font-semibold transition-all duration-200",
                 "lg:shrink-0 lg:flex-row lg:gap-2 lg:rounded-full lg:px-4 lg:py-2 lg:text-sm",
+                !mobile && "max-lg:hidden",
+                !desktop && "lg:hidden",
                 active
                   ? "text-navy-900 bg-white shadow-md"
                   : "text-white/85 hover:bg-white/15 lg:bg-white/10 lg:hover:bg-white/20",

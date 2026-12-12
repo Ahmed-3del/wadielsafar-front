@@ -16,7 +16,7 @@ import { searchCruisesAction } from "@/lib/actions/search-cruises";
 import { searchFlightsAction } from "@/lib/actions/search-flights";
 import type { Airport } from "@/types/airport";
 import type { CruisePort } from "@/types/cruise";
-import type { SearchResultSets } from "@/types/search";
+import type { SearchResultSets, SearchTabVisibility } from "@/types/search";
 import type { PageHero } from "@/types/page-hero";
 
 interface HomeSearchProps {
@@ -26,6 +26,8 @@ interface HomeSearchProps {
   cruisePorts: CruisePort[];
   defaultOrigin: string;
   results: SearchResultSets;
+  /** Which tabs show on mobile and on desktop — set in the panel. */
+  tabs: SearchTabVisibility[];
   /** Editor-configured background for the band; null falls back to the brand
    *  gradient. Only the background is used here — the band keeps its own
    *  translated heading rather than an editor-entered one. */
@@ -119,6 +121,7 @@ export function HomeSearch({
   cruisePorts,
   defaultOrigin,
   results,
+  tabs,
   hero,
   afterBand,
 }: HomeSearchProps) {
@@ -257,6 +260,7 @@ export function HomeSearch({
                 popularAirports={popularAirports}
                 cruisePorts={cruisePorts}
                 defaultOrigin={defaultOrigin}
+                tabs={tabs}
                 tab={tab}
                 onTabChange={setTab}
                 onVisaFilterChange={setVisaFilter}

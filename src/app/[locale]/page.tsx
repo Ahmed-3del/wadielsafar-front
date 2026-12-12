@@ -18,6 +18,7 @@ import { Testimonials } from "@/components/testimonials/Testimonials";
 import { FinalCta } from "@/components/layout/FinalCta";
 import { LoyaltyBanner } from "@/components/loyalty/LoyaltyBanner";
 import { resolveHomeSections } from "@/lib/api/resolve-home-sections";
+import { initialSearchTab, resolveSearchTabs } from "@/lib/api/resolve-search-tabs";
 import { getSearchResults } from "@/lib/api/home-search";
 import type { HomeSectionKey } from "@/types/home-section";
 import type { Locale } from "@/i18n/routing";
@@ -39,7 +40,11 @@ export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [sections, results] = await Promise.all([resolveHomeSections(), getSearchResults()]);
+  const [sections, results, searchTabs] = await Promise.all([
+    resolveHomeSections(),
+    getSearchResults(),
+    resolveSearchTabs(),
+  ]);
 
   /*
    * Every block the homepage can show, keyed to what the panel calls it.
@@ -85,8 +90,12 @@ export default async function HomePage({ params }: HomePageProps) {
     // The provider wraps the whole page, not just the search band: the
     // recommendations rail reads the open tab from here, and it is rendered
     // as one of `sections` below — a sibling of the search band, not a child.
-    <SearchTabProvider>
-      <SearchBand results={results} afterBand={showServices ? <ServicesGrid /> : null} />
+    <SearchTabProvider initialTab={initialSearchTab(searchTabs)}>
+      <SearchBand
+        results={results}
+        tabs={searchTabs}
+        afterBand={showServices ? <ServicesGrid /> : null}
+      />
       {/* Fragment, not a wrapper div: each section owns its own full-bleed
           background, and an extra block element between them and the page
           would be one more thing to keep out of the way. */}

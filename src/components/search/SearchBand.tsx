@@ -8,7 +8,7 @@ import { getPopularAirports } from "@/lib/api/airports";
 import { getCruisePorts } from "@/lib/api/cruises";
 import { getPageHero } from "@/lib/api/page-heroes";
 import { safeAllResults, safeResults } from "@/lib/api/client";
-import type { SearchResultSets } from "@/types/search";
+import type { SearchResultSets, SearchTabVisibility } from "@/types/search";
 
 /*
  * Server half of the homepage search: it loads the option lists and all five
@@ -25,9 +25,12 @@ import type { SearchResultSets } from "@/types/search";
  */
 export async function SearchBand({
   results,
+  tabs,
   afterBand,
 }: {
   results: SearchResultSets;
+  /** Which tabs show on mobile and on desktop — set in the panel. */
+  tabs: SearchTabVisibility[];
   /** Shown between the band and its results — see HomeSearch. */
   afterBand?: ReactNode;
 }) {
@@ -67,6 +70,7 @@ export async function SearchBand({
       cruisePorts={cruisePorts}
       defaultOrigin={defaultOrigin}
       results={results}
+      tabs={tabs}
       hero={hero}
       afterBand={afterBand}
     />
