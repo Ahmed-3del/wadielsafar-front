@@ -47,6 +47,15 @@ export function resolveServiceHref(slug: string): string {
 
 
 /**
+ * Add-on services with a page of their own on this site, by slug. A tile
+ * whose link the panel leaves empty goes to its page here rather than to the
+ * contact form; a link set in the panel still wins.
+ */
+export const SERVICE_PAGES: Readonly<Record<string, string>> = {
+  "international-licence": "/international-licence",
+};
+
+/**
  * Fallback for the add-on tiles under the search.
  *
  * These are the services the search tabs do NOT cover — the things a traveller

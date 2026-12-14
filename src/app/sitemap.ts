@@ -11,6 +11,7 @@ const staticPaths = [
   "/cruises",
   "/offers",
   "/corporate",
+  "/international-licence",
   "/about",
   "/contact",
 ];

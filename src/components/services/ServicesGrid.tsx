@@ -31,7 +31,7 @@ import {
 import { getServices } from "@/lib/api/services";
 import { safeResults } from "@/lib/api/client";
 import { contactHref } from "@/lib/utils/contact-link";
-import { FALLBACK_ADDON_SERVICES } from "@/lib/constants/services";
+import { FALLBACK_ADDON_SERVICES, SERVICE_PAGES } from "@/lib/constants/services";
 import type { Service } from "@/types/service";
 
 /*
@@ -119,10 +119,15 @@ export async function ServicesGrid() {
             return (
               <Link
                 key={service.slug}
-                // Where the panel points it — the contact form by default,
-                // carrying the tile's slug so the form opens already set to
-                // this service, unless the tile has a page of its own.
-                href={service.link || contactHref({ service: service.slug })}
+                // Where the panel points it; failing that, the service's own
+                // page on this site if it has one (the international licence
+                // does); failing that, the contact form, carrying the tile's
+                // slug so the form opens already set to this service.
+                href={
+                  service.link ||
+                  SERVICE_PAGES[service.slug] ||
+                  contactHref({ service: service.slug })
+                }
                 title={description || undefined}
                 className="group hover:bg-sand-50 flex w-20 shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl p-1.5 text-center transition-colors sm:w-28"
               >
