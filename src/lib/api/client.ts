@@ -48,17 +48,20 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   // No customer accounts in phase 1: getAccessToken() resolves to null today,
   // but the header is already wired so future auth needs no client refactor.
   const token = await getAccessToken();
+  // A FormData body (a request with files) goes as it is, and without a
+  // Content-Type: the browser writes the multipart one, boundary included.
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
 
   let response: Response;
   try {
     response = await fetch(buildUrl(path, params), {
       ...rest,
       headers: {
-        "Content-Type": "application/json",
+        ...(isForm ? {} : { "Content-Type": "application/json" }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: isForm ? body : body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch (cause) {
     throw new ApiError("Unable to reach the API server.", "NETWORK_ERROR", 0, cause);

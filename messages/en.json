@@ -1095,5 +1095,154 @@
       "minutes": "Mins"
     },
     "cta": "Claim this offer"
+  },
+  "LicencePage": {
+    "metaTitle": "International Driving Licence",
+    "metaDescription": "Order your international driving licence online with Wadi Al Safar: booklet only, or card and booklet, with optional delivery to your address.",
+    "title": "International Driving Licence",
+    "description": "Choose your licence, enter your details, and complete your request online.",
+    "facts": {
+      "from": "From {price}",
+      "online": "Fully online request",
+      "delivery": "Optional delivery to your address"
+    },
+    "steps": {
+      "plan": {
+        "title": "Choose your licence",
+        "note": "Offer prices"
+      },
+      "applicant": {
+        "title": "Licence holder's details",
+        "note": "Enter your details exactly as they appear on your official documents."
+      },
+      "category": {
+        "title": "Class on your local licence",
+        "note": "The class shown on your current driving licence."
+      },
+      "documents": {
+        "title": "Documents we need",
+        "note": "Upload a clear photo of each document, or a PDF."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "optional": "Optional"
+      }
+    },
+    "plans": {
+      "booklet": {
+        "name": "International licence – booklet only",
+        "description": "The international licence booklet only.",
+        "imageAlt": "International driving licence booklet"
+      },
+      "card": {
+        "name": "International licence – card and booklet",
+        "description": "The international licence card and the booklet together.",
+        "imageAlt": "International driving licence card on top of the booklet"
+      }
+    },
+    "save": "Save {amount}",
+    "popular": "Most requested",
+    "labels": {
+      "name": "Full name",
+      "gender": "Gender",
+      "phone": "Mobile number",
+      "email": "Email",
+      "address": "Full delivery address"
+    },
+    "placeholders": {
+      "name": "Your name as it appears on your passport",
+      "address": "City, district, street, building number and the nearest landmark"
+    },
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "categories": {
+      "A": "Motorcycle",
+      "B": "Passenger car",
+      "C": "Vehicle over 7,700 lb",
+      "D": "Vehicle with more than 8 seats"
+    },
+    "documents": {
+      "photo": {
+        "title": "Personal photo",
+        "hint": "For Saudi citizens: a recent photo on a white background, without a shemagh, with the whole face clearly visible."
+      },
+      "licence": {
+        "title": "Local driving licence"
+      },
+      "passport": {
+        "title": "Passport photo"
+      },
+      "choose": "Choose file",
+      "drop": "or drag and drop it here",
+      "formats": "JPG, PNG or PDF · up to 10 MB",
+      "change": "Change",
+      "remove": "Remove",
+      "removeLabel": "Remove {document}",
+      "privacy": "Your documents are stored securely and seen only by the Wadi Al Safar team handling your request."
+    },
+    "delivery": {
+      "toggle": "Add delivery to my address",
+      "toggleHint": "Enter your address and we will set the delivery fee for your location.",
+      "feesNote": "The delivery fee depends on the address. Our team reviews it, sets the fee and tells you before your order is confirmed.",
+      "timeNote": "Expected delivery: the day after your order is received and prepared, once the address and fee are confirmed."
+    },
+    "summary": {
+      "title": "Your order",
+      "category": "Licence class",
+      "notChosen": "Not chosen yet",
+      "delivery": "Delivery",
+      "deliveryOff": "Not added",
+      "deliveryOn": "Requested – address under review",
+      "price": "Licence price",
+      "deliveryExtra": "The delivery fee depends on your location; we tell you before your order is confirmed."
+    },
+    "notice": "Please make sure every photo is clear and every detail is correct before sending. Documents are reviewed by the issuing authority before the licence is issued.",
+    "declaration": "I confirm that my personal photo has a white background, that my passport and local driving licence details are correct, and that the documents I submit are valid.",
+    "submit": "Send request",
+    "smallPrint": "No payment now — our team reviews your request and documents, then contacts you to confirm the order and arrange payment. Delivery is optional, and we tell you its fee before your order is confirmed.",
+    "errors": {
+      "name": "Enter your full name as on your passport.",
+      "gender": "Choose your gender.",
+      "phone": "Enter your mobile number.",
+      "email": "Enter your email.",
+      "category": "Choose the class on your local licence.",
+      "address": "Enter the delivery address, or turn delivery off.",
+      "declared": "Please confirm the declaration before sending.",
+      "documents": {
+        "required": "Attach your {document}.",
+        "type": "This file type is not supported. Choose a JPG, PNG or WEBP photo, or a PDF.",
+        "size": "This file is larger than 10 MB. Choose a smaller one."
+      }
+    },
+    "success": {
+      "title": "We have your request",
+      "body": "Your request and documents are in. Our team reviews them and contacts you to confirm the order and arrange payment.",
+      "documents": "Documents attached",
+      "whatsapp": "Follow up on WhatsApp"
+    },
+    "wa": {
+      "intro": "Hello, I would like to order an international driving licence:",
+      "plan": "Licence",
+      "category": "Local licence class",
+      "name": "Name",
+      "phone": "Mobile",
+      "delivery": "Delivery",
+      "deliveryYes": "Requested",
+      "deliveryNo": "Not needed",
+      "address": "Address",
+      "uploaded": "I sent the documents with the request on the website.",
+      "attachHere": "I will attach the documents here in the chat."
+    },
+    "details": {
+      "documentsUploaded": "Uploaded with the request"
+    },
+    "submitting": "Sending your request and documents…",
+    "sendError": {
+      "title": "Your request could not be sent",
+      "body": "Check your connection and try again, or send your request on WhatsApp and attach the documents in the chat.",
+      "whatsapp": "Send the request on WhatsApp"
+    }
   }
 }

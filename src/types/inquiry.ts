@@ -24,7 +24,22 @@ export interface InquiryPayload {
   details?: Record<string, string | number | boolean | null>;
 }
 
+/** The documents a request can carry. Each is sent as `attachment_<kind>`. */
+export type AttachmentKind = "personal_photo" | "driving_licence" | "passport";
+
+export type InquiryAttachments = Partial<Record<AttachmentKind, File>>;
+
+export interface InquiryAttachment {
+  id: number;
+  kind: AttachmentKind;
+  original_name: string;
+  content_type: string;
+  size: number;
+  created_at: string;
+}
+
 export interface Inquiry extends InquiryPayload {
   id: number;
+  attachments: InquiryAttachment[];
   created_at: string;
 }

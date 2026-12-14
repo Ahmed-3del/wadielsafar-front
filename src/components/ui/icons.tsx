@@ -286,6 +286,21 @@ export const ExternalLinkIcon = (p: IconProps) => (
   </Base>
 );
 
+export const UploadIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" />
+    <path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+  </Base>
+);
+
+/** A document with a folded corner: a PDF, where there is no picture to show. */
+export const FileIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5M9 13h6M9 17h4" />
+  </Base>
+);
+
 /*
  * Social marks. Filled rather than stroked, because these are logos with fixed
  * shapes — outlining them at 18px turns each one into a smudge.
