@@ -312,7 +312,7 @@ export function LicenceRequestForm({ serviceId }: { serviceId: number | null }) 
             <div
               role="radiogroup"
               aria-label={t("steps.plan.title")}
-              className="grid gap-5 pt-1 sm:grid-cols-2 sm:gap-4"
+              className="grid grid-cols-2 gap-3 pt-1 sm:gap-4"
             >
               {LICENCE_PLANS.map((option) => {
                 const selected = request.plan === option.id;
@@ -322,7 +322,7 @@ export function LicenceRequestForm({ serviceId }: { serviceId: number | null }) 
                     className={cn(
                       // Not overflow-hidden: the "most requested" badge sits
                       // across the top border. The picture rounds its own corners.
-                      "relative flex cursor-pointer gap-4 rounded-2xl border-2 bg-white p-3 transition-[border-color,box-shadow,background-color] duration-200 sm:flex-col sm:gap-0 sm:p-0",
+                      "relative flex cursor-pointer flex-col rounded-2xl border-2 bg-white transition-[border-color,box-shadow,background-color] duration-200",
                       "has-focus-visible:ring-gold-500/40 has-focus-visible:ring-4",
                       selected
                         ? "border-gold-500 bg-gold-50/40 shadow-md"
@@ -351,29 +351,29 @@ export function LicenceRequestForm({ serviceId }: { serviceId: number | null }) 
 
                     {/* The real product, not a drawing of one: the booklet,
                         and the card on top of it. */}
-                    <span className="from-sand-100 to-sand-200/70 relative aspect-3/4 w-24 shrink-0 overflow-hidden rounded-xl bg-linear-to-br sm:aspect-4/3 sm:w-full sm:rounded-b-none sm:rounded-t-[14px]">
+                    <span className="from-sand-100 to-sand-200/70 relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-t-[14px] bg-linear-to-br">
                       <Image
                         src={PLAN_ART[option.id]}
                         alt={t(`plans.${option.id}.imageAlt`)}
                         fill
-                        sizes="(min-width: 640px) 300px, 96px"
-                        className="object-contain p-2 drop-shadow-[0_10px_14px_rgb(6_9_64/0.22)] sm:px-4 sm:pt-5 sm:pb-3"
+                        sizes="(min-width: 640px) 300px, 45vw"
+                        className="object-contain px-2 pt-4 pb-2 drop-shadow-[0_10px_14px_rgb(6_9_64/0.22)] sm:px-4 sm:pt-5 sm:pb-3"
                       />
                     </span>
 
-                    <span className="flex min-w-0 flex-1 flex-col justify-center sm:p-4">
-                      <span className="bg-success-50 text-success-600 mb-2 inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-bold">
+                    <span className="flex min-w-0 flex-1 flex-col justify-center p-2.5 sm:p-4">
+                      <span className="bg-success-50 text-success-600 mb-1.5 inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[11px] font-bold sm:mb-2 sm:px-2.5 sm:text-xs">
                         {t("save", { amount: price(savingOf(option)) })}
                       </span>
-                      <span className="text-navy-900 block text-base leading-6 font-bold">
+                      <span className="text-navy-900 block text-sm leading-5 font-bold sm:text-base sm:leading-6">
                         {t(`plans.${option.id}.name`)}
                       </span>
-                      <span className="text-sand-500 mt-0.5 block text-sm">
+                      <span className="text-sand-500 mt-0.5 block text-xs leading-5 sm:text-sm">
                         {t(`plans.${option.id}.description`)}
                       </span>
-                      <span className="mt-2 flex flex-wrap items-baseline gap-x-2">
-                        <span className="text-navy-900 text-2xl font-bold">{price(option.price)}</span>
-                        <span className="text-sand-400 text-sm line-through">{price(option.was)}</span>
+                      <span className="mt-1.5 flex flex-wrap items-baseline gap-x-2 sm:mt-2">
+                        <span className="text-navy-900 text-lg font-bold sm:text-2xl">{price(option.price)}</span>
+                        <span className="text-sand-400 text-xs line-through sm:text-sm">{price(option.was)}</span>
                       </span>
                     </span>
 
@@ -507,7 +507,7 @@ export function LicenceRequestForm({ serviceId }: { serviceId: number | null }) 
             <div
               role="radiogroup"
               aria-label={t("steps.category.title")}
-              className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"
+              className="grid grid-cols-4 gap-1.5 sm:gap-3"
             >
               {LICENCE_CATEGORIES.map((category) => {
                 const selected = request.category === category;
@@ -528,7 +528,7 @@ export function LicenceRequestForm({ serviceId }: { serviceId: number | null }) 
                     />
                     <span
                       className={cn(
-                        "flex min-h-32 w-full flex-col items-center justify-center gap-2.5 rounded-2xl border-2 bg-white px-2 py-4 text-center transition-colors",
+                        "flex min-h-24 w-full flex-col items-center justify-center gap-1.5 rounded-xl border-2 bg-white px-1 py-2.5 text-center transition-colors sm:min-h-32 sm:gap-2.5 sm:rounded-2xl sm:px-2 sm:py-4",
                         "peer-focus-visible:ring-gold-500/40 peer-focus-visible:ring-4",
                         selected
                           ? "border-gold-500 bg-gold-50 text-navy-900"
@@ -537,12 +537,12 @@ export function LicenceRequestForm({ serviceId }: { serviceId: number | null }) 
                             : "border-sand-200 text-navy-900 group-hover:border-navy-200",
                       )}
                     >
-                      <CategoryArt category={category} className="h-12 w-16 rtl:-scale-x-100" />
-                      <span className="text-sm leading-5 font-bold text-balance">{t(`categories.${category}`)}</span>
+                      <CategoryArt category={category} className="h-8 w-11 sm:h-12 sm:w-16 rtl:-scale-x-100" />
+                      <span className="text-[11px] leading-4 font-bold text-balance sm:text-sm sm:leading-5">{t(`categories.${category}`)}</span>
                     </span>
                     <span
                       className={cn(
-                        "text-base font-bold transition-colors",
+                        "text-sm font-bold transition-colors sm:text-base",
                         selected ? "text-gold-700" : "text-sand-500",
                       )}
                     >
