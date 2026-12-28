@@ -243,7 +243,10 @@
     },
     "eyebrow": "Selected fares",
     "dealsTitle": "Featured flight deals",
-    "dealsDescription": "Selected fares on the routes our travellers ask for most."
+    "dealsDescription": "Selected fares on the routes our travellers ask for most.",
+    "fromDate": "From {date}",
+    "startsFrom": "From",
+    "routeTo": "to"
   },
   "Hotels": {
     "empty": "Hotels will appear here soon.",
@@ -307,7 +310,9 @@
           "a": "Write the full routing in the notes field and the agent will build the quote around it."
         }
       }
-    }
+    },
+    "selectedOffer": "Selected offer",
+    "offerNotice": "You picked the {route} fare, from {price}. We carried its details into the form — change them if you like, add your contact details and we will confirm the price and availability."
   },
   "FlightDetailPage": {
     "backToFlights": "Back to Flights",
