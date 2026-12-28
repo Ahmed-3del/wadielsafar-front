@@ -245,6 +245,7 @@
     "dealsTitle": "Featured flight deals",
     "dealsDescription": "Selected fares on the routes our travellers ask for most.",
     "fromDate": "From {date}",
+    "askNextDate": "Ask us for the next date",
     "startsFrom": "From",
     "routeTo": "to"
   },

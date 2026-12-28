@@ -15,6 +15,7 @@ import { getPageHero } from "@/lib/api/page-heroes";
 import { getFlightDealBySlug } from "@/lib/api/flights";
 import { fetchDetail } from "@/lib/api/fetch-detail";
 import { formatPrice } from "@/lib/utils/format-date";
+import { daysUntilIso } from "@/lib/utils/dates";
 import type { Locale } from "@/i18n/routing";
 
 interface FlightsPageProps {
@@ -81,8 +82,14 @@ export default async function FlightsPage({ params, searchParams }: FlightsPageP
     const price = formatPrice(offer.price_from, locale, offer.currency);
     defaults.from = origin;
     defaults.to = destination;
-    if (offer.departure_date) defaults.depart = offer.departure_date;
-    if (offer.return_date) defaults.return = offer.return_date;
+    // Only dates still ahead: a fare that started in the past would fill the
+    // form with a date it then refuses ("can't be in the past"). Left blank,
+    // the traveller picks theirs.
+    const isAhead = (iso: string | null) => (daysUntilIso(iso) ?? -1) >= 0;
+    if (offer.departure_date && isAhead(offer.departure_date)) {
+      defaults.depart = offer.departure_date;
+      if (offer.return_date && isAhead(offer.return_date)) defaults.return = offer.return_date;
+    }
     offerContext = [
       {
         key: "flight_offer",

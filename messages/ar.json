@@ -245,6 +245,7 @@
     "dealsTitle": "أبرز عروض الطيران",
     "dealsDescription": "أسعار مختارة على وجهات يطلبها مسافرونا كثيراً.",
     "fromDate": "ابتداءً من {date}",
+    "askNextDate": "اسألنا عن أقرب موعد",
     "startsFrom": "تبدأ من",
     "routeTo": "إلى"
   },

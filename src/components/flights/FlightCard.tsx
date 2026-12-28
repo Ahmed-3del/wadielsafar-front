@@ -4,6 +4,7 @@ import { MediaImage } from "@/components/ui/MediaImage";
 import { CalendarIcon, PlaneMarkIcon } from "@/components/ui/icons";
 import type { FlightDeal } from "@/types/flight";
 import { formatDate, formatPrice } from "@/lib/utils/format-date";
+import { daysUntilIso } from "@/lib/utils/dates";
 
 interface FlightCardProps {
   flight: FlightDeal;
@@ -30,6 +31,12 @@ export function FlightCard({ flight }: FlightCardProps) {
     (isArabic ? flight.airline_name_ar : flight.airline_name_en) || flight.airline_name_en;
   const origin = isArabic ? flight.origin_city_ar : flight.origin_city_en;
   const destination = isArabic ? flight.destination_city_ar : flight.destination_city_en;
+  // A fare whose start date has passed (or that never had one) still sells —
+  // the price is a guide either way — so instead of a date in the past the
+  // card invites the traveller to ask for the next one, as the client's design
+  // does.
+  const daysToDeparture = daysUntilIso(flight.departure_date);
+  const isUpcoming = daysToDeparture !== null && daysToDeparture >= 0;
 
   return (
     <Link
@@ -48,7 +55,7 @@ export function FlightCard({ flight }: FlightCardProps) {
 
       <div className="flex flex-1 flex-col p-3 text-center sm:p-4">
         {airline ? (
-          <p className="truncate text-sm font-bold text-navy-900 sm:text-base">{airline}</p>
+          <p className="truncate text-sm font-bold text-navy-900 sm:text-lg">{airline}</p>
         ) : null}
 
         {/* The route: each city over its airport code, a dashed line with the
@@ -73,19 +80,19 @@ export function FlightCard({ flight }: FlightCardProps) {
           ) : null}
         </div>
 
-        {flight.departure_date ? (
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-navy-900 sm:text-sm">
-            <CalendarIcon className="h-4 w-4 shrink-0 text-gold-700" />
-            <span className="whitespace-nowrap">
-              {t("fromDate", { date: formatDate(flight.departure_date, locale) })}
-            </span>
-          </p>
-        ) : null}
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-navy-900 sm:text-sm">
+          <CalendarIcon className="h-4 w-4 shrink-0 text-gold-700" />
+          <span className="whitespace-nowrap">
+            {isUpcoming && flight.departure_date
+              ? t("fromDate", { date: formatDate(flight.departure_date, locale) })
+              : t("askNextDate")}
+          </span>
+        </p>
 
         <div className="mt-auto pt-3">
           <p className="border-t border-sand-200 pt-3 text-sm text-navy-900">
             {t("startsFrom")}{" "}
-            <span className="text-base font-bold sm:text-lg">
+            <span className="text-base font-bold sm:text-xl">
               {formatPrice(flight.price_from, locale, flight.currency)}
             </span>
           </p>
@@ -98,7 +105,7 @@ export function FlightCard({ flight }: FlightCardProps) {
 function RouteEnd({ city, code }: { city: string; code: string }) {
   return (
     <span className="flex min-w-0 flex-col items-center">
-      <span className="max-w-full truncate text-[13px] font-bold text-navy-900 sm:text-base">{city}</span>
+      <span className="max-w-full truncate text-[13px] font-bold text-navy-900 sm:text-lg">{city}</span>
       {code ? (
         <span dir="ltr" className="text-[11px] text-sand-500 sm:text-xs">
           ({code})
