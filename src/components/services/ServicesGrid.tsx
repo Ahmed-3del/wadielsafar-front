@@ -28,6 +28,7 @@ import {
   TransferIcon,
   UsersIcon,
 } from "@/components/ui/icons";
+import { SERVICE_ART } from "@/components/services/ServiceArt";
 import { getServices } from "@/lib/api/services";
 import { safeResults } from "@/lib/api/client";
 import { contactHref } from "@/lib/utils/contact-link";
@@ -114,6 +115,7 @@ export async function ServicesGrid() {
         >
           {rows.map((service) => {
             const Icon = ICONS[service.icon] ?? TicketIcon;
+            const Art = SERVICE_ART[service.icon];
             const description = isArabic ? service.description_ar : service.description_en;
             const name = isArabic ? service.name_ar : service.name_en;
             return (
@@ -131,19 +133,34 @@ export async function ServicesGrid() {
                 title={description || undefined}
                 className="group hover:bg-sand-50 flex w-20 shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl p-1.5 text-center transition-colors sm:w-28"
               >
-                {service.image ? (
-                  <span className="ring-sand-200 relative h-11 w-11 overflow-hidden rounded-full ring-1 lg:h-10 lg:w-10">
-                    <MediaImage
-                      src={service.image}
-                      alt=""
-                      fill
-                      sizes="48px"
-                      className="object-cover"
-                    />
-                  </span>
+                {/* One tile for both kinds of mark: a pale round badge with
+                    the icon drawn in navy, as the client's reference shows.
+                    An image uploaded in the panel takes the icon's place at
+                    the icon's size and is shown whole (object-contain) — a
+                    circle cropping it to fill is what made uploaded icons
+                    look wrong. */}
+                {Art && !service.image ? (
+                  /* The client's illustrated marks bring their own pale
+                     disc, which fills 87.5% of the drawing — so the box is
+                     sized for that disc to match the plain tiles (44px, 56px
+                     from sm) and the negative margin keeps the labels on the
+                     same line as theirs. */
+                  <Art className="-m-[3px] h-[50px] w-[50px] shrink-0 transition-transform duration-300 group-hover:scale-105 sm:-m-1 sm:h-16 sm:w-16" />
                 ) : (
-                  <span className="bg-navy-900 text-gold-400 grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:scale-105 lg:h-10 lg:w-10">
-                    <Icon className="h-5 w-5" />
+                  <span className="bg-navy-50 text-navy-900 ring-navy-100 grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 transition-transform duration-300 group-hover:scale-105 sm:h-14 sm:w-14">
+                    {service.image ? (
+                      <span className="relative h-6 w-6 sm:h-8 sm:w-8">
+                        <MediaImage
+                          src={service.image}
+                          alt=""
+                          fill
+                          sizes="32px"
+                          className="object-contain"
+                        />
+                      </span>
+                    ) : (
+                      <Icon className="h-5 w-5 sm:h-7 sm:w-7" />
+                    )}
                   </span>
                 )}
                 <span className="text-navy-900 line-clamp-2 text-[11px] leading-4 font-semibold sm:text-xs">

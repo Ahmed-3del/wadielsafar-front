@@ -64,14 +64,14 @@ export const SERVICE_PAGES: Readonly<Record<string, string>> = {
  * last resort: when the API answers, its own bilingual rows are used.
  */
 export const FALLBACK_ADDON_SERVICES = [
-  { slug: "car-rental", icon: "car", name_en: "Car Rental", name_ar: "تأجير السيارات" },
-  { slug: "airport-transfers", icon: "transfer", name_en: "Airport Transfers", name_ar: "تنقلات المطار" },
-  { slug: "international-licence", icon: "licence", name_en: "International Licence", name_ar: "الرخصة الدولية" },
-  { slug: "travel-insurance", icon: "shield", name_en: "Travel Insurance", name_ar: "تأمين السفر" },
-  { slug: "internet-packages", icon: "sim", name_en: "Internet Packages", name_ar: "باقات الاتصال والإنترنت" },
-  { slug: "activities-tours", icon: "ticket", name_en: "Activities & Tours", name_ar: "حجز الأنشطة والجولات" },
-  { slug: "instant-visa", icon: "passport", name_en: "Instant Visa", name_ar: "تأشيرة فورية" },
-  { slug: "travel-consultation", icon: "headset", name_en: "Free Travel Consultation", name_ar: "استشارة سفر مجانية" },
+  { slug: "car-rental", icon: "car-rental", name_en: "Car Rental", name_ar: "تأجير السيارات" },
+  { slug: "airport-transfers", icon: "airport-transfer", name_en: "Airport Transfers", name_ar: "تنقلات المطار" },
+  { slug: "international-licence", icon: "international-licence", name_en: "International Licence", name_ar: "الرخصة الدولية" },
+  { slug: "travel-insurance", icon: "travel-insurance", name_en: "Travel Insurance", name_ar: "تأمين السفر" },
+  { slug: "internet-packages", icon: "sim-internet", name_en: "Internet Packages", name_ar: "باقات الاتصال والإنترنت" },
+  { slug: "activities-tours", icon: "activities-tours", name_en: "Activities & Tours", name_ar: "حجز الأنشطة والجولات" },
+  { slug: "instant-visa", icon: "instant-visa", name_en: "Instant Visa", name_ar: "تأشيرة فورية" },
+  { slug: "travel-consultation", icon: "free-consultation", name_en: "Free Travel Consultation", name_ar: "استشارة سفر مجانية" },
 ].map((row, order) => ({
   ...row,
   id: -(order + 1),
