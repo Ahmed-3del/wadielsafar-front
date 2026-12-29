@@ -48,7 +48,7 @@ export function FlightCard({ flight }: FlightCardProps) {
           src={flight.cover_image}
           alt={destination}
           fill
-          sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 85vw"
+          sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 28vw, 45vw"
           className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.07]"
         />
       </div>

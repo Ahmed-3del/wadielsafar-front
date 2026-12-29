@@ -87,7 +87,6 @@ export function SearchResults({
       {isLoading ? (
         <ScrollGrid
           label={heading}
-          mobile={tab === "flights" ? "wide" : "pair"}
           gridClassName="sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           className="mt-5"
         >
@@ -98,10 +97,6 @@ export function SearchResults({
       ) : content.length > 0 ? (
         <ScrollGrid
           label={heading}
-          // A flight card carries a route row (two cities and a plane), which
-          // needs the width: one card to a screen on a phone, as the client's
-          // design lays the offers out. The other tabs stay two to a screen.
-          mobile={tab === "flights" ? "wide" : "pair"}
           gridClassName="sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           className="mt-5"
         >

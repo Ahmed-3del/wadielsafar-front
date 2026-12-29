@@ -25,11 +25,9 @@ export async function FeaturedFlightDeals() {
     <Section className="bg-sand-50">
       <Container>
         <SectionHeading eyebrow={t("eyebrow")} title={t("dealsTitle")} description={t("dealsDescription")} />
-        {/* Left single-column on a phone, unlike the hotel grid beside it: a
-            flight card carries a route, up to three badges and two dates, and
-            two of those side by side on a phone is the badges wrapping onto a
-            third line rather than a card that reads at a glance. */}
-        <div className="mt-4 sm:mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Two to a row on a phone, like the package cards on the home page —
+            the client asked for the flights to sit side by side there too. */}
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {deals.map((deal, index) => (
             <Reveal key={deal.id} delay={Math.min(index, 5) * 60}>
               <FlightCard flight={deal} />
