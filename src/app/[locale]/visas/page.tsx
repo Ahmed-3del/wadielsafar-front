@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { VisaExplorer } from "@/components/visas/VisaExplorer";
 import { VisaSteps } from "@/components/visas/VisaSteps";
+import { VisaFinder } from "@/features/visa-finder/VisaFinder";
 import { getVisaCountries, getVisaTypes } from "@/lib/api/visas";
 import { safeAllResults } from "@/lib/api/client";
 import { getPageHero } from "@/lib/api/page-heroes";
@@ -46,6 +47,14 @@ export default async function VisasPage({ params, searchParams }: VisasPageProps
   return (
     <>
       <PageHeader hero={hero} isArabic={locale === "ar"} title={t("headline")} description={t("description")} />
+
+      {/* "Do I need a visa?" first, for every destination, before the visas
+          we sell — the question most readers arrive with. */}
+      <Section>
+        <Container>
+          <VisaFinder />
+        </Container>
+      </Section>
 
       {/* The explorer straight under the header — the client dropped the
           request form that used to come first. Each visa card leads to its
